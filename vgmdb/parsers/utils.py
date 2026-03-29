@@ -33,6 +33,7 @@ def fetch_page(url, retries=2, return_page_object=False):
     data = response.data.decode("utf-8", "ignore")
     return data
 
+
 def url_info_page(type, id):
     return "https://vgmdb.net/%s/%s?perpage=99999" % (type, id)
 

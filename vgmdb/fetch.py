@@ -120,8 +120,8 @@ def info(page_type, id, use_cache=True):
     return _fetch_page(cache_key, page_type, id, link, use_cache)
 
 
-_info_aliaser = lambda page_type: lambda id, use_cache=True: info(
-    page_type, id, use_cache
+_info_aliaser = lambda page_type: (
+    lambda id, use_cache=True: info(page_type, id, use_cache)
 )
 for name in ["artist", "album", "product", "release", "event", "org"]:
     func = _info_aliaser(name)
@@ -153,8 +153,8 @@ def list(page_type, id="A1", use_cache=True, use_celery=True):
     return _fetch_page(cache_key, page_type, id, link, use_cache, use_celery)
 
 
-_list_aliaser = lambda page_type: lambda id="A", use_cache=True: list(
-    page_type, id, use_cache
+_list_aliaser = lambda page_type: (
+    lambda id="A", use_cache=True: list(page_type, id, use_cache)
 )
 for name in ["albumlist", "artistlist", "productlist", "orglist", "eventlist"]:
     func = _list_aliaser(name)
@@ -181,8 +181,8 @@ def search(page_type, query, use_cache=True):
     return data
 
 
-_search_aliaser = lambda page_type: lambda query, use_cache=True: search(
-    page_type, query, use_cache
+_search_aliaser = lambda page_type: (
+    lambda query, use_cache=True: search(page_type, query, use_cache)
 )
 for name in ["albums", "artists", "orgs", "products"]:
     func_name = "search_%s" % (name,)

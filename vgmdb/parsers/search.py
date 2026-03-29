@@ -88,17 +88,19 @@ def generate_search_index():
 def fetch_url(query):
     return "https://vgmdb.net/search?q=%s" % (urllib.parse.quote(query))
 
-def fetch_page(query):
-	if SEARCH_INDEX:
-		return search_locally(query)
 
-	url = fetch_url(query)
-	page = utils.fetch_page(url, return_page_object=True)
-	if page.geturl() == url:
-		data = page.read()
-		data = data.decode('utf-8', 'ignore')
-		return data
-	return masquerade(url, page)
+def fetch_page(query):
+    if SEARCH_INDEX:
+        return search_locally(query)
+
+    url = fetch_url(query)
+    page = utils.fetch_page(url, return_page_object=True)
+    if page.geturl() == url:
+        data = page.read()
+        data = data.decode("utf-8", "ignore")
+        return data
+    return masquerade(url, page)
+
 
 def search_locally(query):
     sections = {"albums": [], "artists": [], "orgs": [], "products": []}
@@ -137,7 +139,6 @@ def search_locally(query):
         "sections": sorted(sections.keys()),
     }
     return fake
-
 
 
 def masquerade(url, page):
@@ -189,7 +190,6 @@ def generate_fakeresult(info):
         if "name_trans" in info:
             fake["names"]["ja-latn"] = info["name_trans"]
     return fake
-
 
 
 def parse_page(html_source):

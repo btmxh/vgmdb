@@ -14,7 +14,7 @@ ITUNES_TD_WEBSITE_ID = "id"
 DISCOGS_KEY = "jF.."
 DISCOGS_SECRET = "hY.."
 
-RDIO_KEY = 'g6..'
-RDIO_SECRET = '8x..'
+RDIO_KEY = "g6.."
+RDIO_SECRET = "8x.."
 
-USER_COOKIE = 'cf_clearance=Pg..'
+USER_COOKIE = "cf_clearance=Pg.."
