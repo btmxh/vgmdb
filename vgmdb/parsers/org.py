@@ -22,7 +22,7 @@ def parse_page(html_source):
     soup_divs = soup_profile.find_all("div", recursive=False)
     soup_pic_div = soup_divs[0]
     soup_info_div = soup_divs[1]
-    soup_table = soup_profile.find('table')
+    soup_table = soup_profile.find("table")
 
     soup_name = soup_profile.find_previous_sibling("div")
     if soup_name.h1 and soup_name.h1.string:
@@ -97,9 +97,12 @@ def _parse_org_info(soup_profile_info):
                 org_info["region"] = value
             if name == "Staff" and isinstance(value, list):
                 org_info["staff"] = value
-			if name == 'Description' and not isinstance(soup_child.string, bs4.element.Comment):
-				org_info['description'] = value
+            if name == "Description" and not isinstance(
+                soup_child.string, bs4.element.Comment
+            ):
+                org_info["description"] = value
     return org_info
+
 
 def _parse_org_releases(table):
     releases = []

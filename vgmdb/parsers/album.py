@@ -359,6 +359,7 @@ def _parse_tracklist(soup_tracklist):
             index += 1
     return discs
 
+
 def _parse_right_column(soup_right_column):
     album_info = {}
     soup_div = soup_right_column.div
@@ -400,7 +401,7 @@ def _parse_section_album_stats(soup_section):
     album_info = {}
     soup_divs = soup_section.find_all("div", recursive=False)
     soup_rating = soup_divs[0].find_all("span", rel="rating", recursive=False)
-	if len(soup_rating) == 0 or soup_rating[0].string == None:
+    if len(soup_rating) == 0 or soup_rating[0].string == None:
         album_info["votes"] = 0
     else:
         splits = soup_rating[1].string.split()
